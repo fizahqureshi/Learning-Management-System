@@ -1,38 +1,61 @@
-.App {
-  text-align: center;
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background: #f0f2f5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111;
+  margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Main content area */
+/* Default: leave space for collapsed sidebar (64px) */
+.main-content {
+  margin-top: 64px;                 /* below navbar */
+  margin-left: 64px;                /* collapsed sidebar space */
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  overflow-y: auto;
+  transition: margin-left 200ms ease;
+}
+
+/* When sidebar pinned/open, shift content to the expanded width */
+.main-content.sidebar-open {
+  margin-left: 220px;               /* expanded sidebar width */
+}
+
+/* Card wrapper */
+.content-card {
+  background: white;
+  max-width: 1100px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+}
+
+/* small screen adjustments: overlay sidebar will sit on top, don't need left margin */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+  .main-content.sidebar-open {
+    margin-left: 0;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Utility to visually hide default scrollbars while still allowing scrolling
+   (WebKit) */
+.sidebar-scroll-hide::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
-.App-link {
-  color: #61dafb;
-}
+/* optional nicer default for headings */
+h1 { margin: 0 0 12px 0; font-size: 32px; }
+p { margin: 0 0 12px 0; line-height: 1.5; color: #333; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
